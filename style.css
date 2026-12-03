@@ -1,0 +1,217 @@
+/* Page and heading styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f3f5f9;
+  color: #202b3c;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 2rem max(1.25rem, calc((100% - 1100px) / 2));
+  background: #ffffff;
+  border-bottom: 1px solid #e1e6ef;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  color: #1f4e9a;
+}
+
+header p {
+  margin: 0;
+  color: #586579;
+}
+
+main {
+  width: min(1100px, calc(100% - 2.5rem));
+  margin: 2rem auto;
+}
+
+.task-form {
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+}
+
+.task-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.task-form-controls {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #cbd3e0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.task-form button {
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: #2458a6;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.task-form button:hover {
+  background: #194784;
+}
+
+.task-form input:focus-visible,
+.task-form button:focus-visible {
+  outline: 3px solid #8bb9ff;
+  outline-offset: 2px;
+}
+
+/* The three board columns */
+.board {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.column {
+  flex: 1;
+  min-width: 0;
+  min-height: 280px;
+  padding: 1rem;
+  background: #e7ebf2;
+  border: 1px solid #d8deea;
+  border-radius: 12px;
+}
+
+.column h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.task-list {
+  display: grid;
+  gap: 0.75rem;
+  min-height: 210px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgb(28 43 64 / 7%);
+  cursor: grab;
+}
+
+.task-card.is-dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.task-list.is-drop-target {
+  background: #d8e6fb;
+  outline: 2px dashed #6b91c8;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.task-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.delete-task-button {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #d9a5a5;
+  border-radius: 6px;
+  background: #fff7f7;
+  color: #9a3030;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.delete-task-button:hover {
+  background: #ffe8e8;
+}
+
+.delete-task-button:focus-visible {
+  outline: 3px solid #efaaaa;
+  outline-offset: 2px;
+}
+
+/* On tablets, two columns fit more comfortably than three narrow ones. */
+@media (max-width: 850px) and (min-width: 651px) {
+  main {
+    width: min(100% - 2rem, 720px);
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .column:last-child {
+    grid-column: 1 / -1;
+    min-height: 180px;
+  }
+}
+
+/* On phones, stack columns and let the input and button use full width. */
+@media (max-width: 650px) {
+  header {
+    padding: 1.5rem 1.25rem;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .task-form-controls {
+    flex-direction: column;
+  }
+
+  .task-form button {
+    min-height: 44px;
+  }
+
+  .board {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .column {
+    width: 100%;
+    min-height: 180px;
+  }
+
+  .task-list {
+    min-height: 100px;
+  }
+
+  .task-card {
+    padding: 0.85rem;
+  }
+}

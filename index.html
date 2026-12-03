@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMS - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Task Management System</h1>
+      <p>A simple board to keep track of what you are working on.</p>
+    </header>
+    <main>
+      <form id="task-form" class="task-form">
+        <label for="task-title">Add a task</label>
+        <div class="task-form-controls">
+          <input id="task-title" name="title" type="text" placeholder="What needs to get done?" autocomplete="off">
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+
+      <div class="board">
+        <section class="column" aria-labelledby="todo-heading">
+          <h2 id="todo-heading">To Do</h2>
+          <ul id="todo-list" class="task-list"></ul>
+        </section>
+        <section class="column" aria-labelledby="doing-heading">
+          <h2 id="doing-heading">In Progress</h2>
+          <ul id="doing-list" class="task-list"></ul>
+        </section>
+        <section class="column" aria-labelledby="done-heading">
+          <h2 id="done-heading">Done</h2>
+          <ul id="done-list" class="task-list"></ul>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

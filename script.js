@@ -1,5 +1,41 @@
 const taskForm = document.querySelector("#task-form");
 const taskTitleInput = document.querySelector("#task-title");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeToggleLabel = document.querySelector("#theme-toggle-label");
+
+const THEME_STORAGE_KEY = "task-management-board-theme";
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode";
+  themeToggle.querySelector("[aria-hidden='true']").textContent = isDark ? "☀️" : "🌙";
+}
+
+// Restore the chosen theme, defaulting to light if storage is unavailable.
+let currentTheme = "light";
+try {
+  currentTheme = localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+} catch (error) {
+  // The toggle still works for this page even if browser storage is blocked.
+}
+applyTheme(currentTheme);
+
+themeToggle.addEventListener("click", () => {
+  currentTheme = currentTheme === "light" ? "dark" : "light";
+  applyTheme(currentTheme);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+  } catch (error) {
+    // Keep the selected theme for this visit if it cannot be saved.
+  }
+});
 
 const STORAGE_KEY = "task-management-board-tasks";
 const starterTasks = [

@@ -8,8 +8,16 @@
   </head>
   <body>
     <header>
-      <h1>Task Management System</h1>
-      <p>A simple board to keep track of what you are working on.</p>
+      <div class="header-content">
+        <div>
+          <h1>Task Management System</h1>
+          <p>A simple board to keep track of what you are working on.</p>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span aria-hidden="true">🌙</span>
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
     </header>
     <main>
       <form id="task-form" class="task-form">
